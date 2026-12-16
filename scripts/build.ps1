@@ -27,7 +27,7 @@ $ff = ConvertTo-MsysPath $Firefox
 $steps = @()
 if (-not $NoApply) { $steps += "bash '$project/scripts/apply.sh' '$ff'" }
 if ($UiOnly) { $steps += './mach build faster' } else { $steps += './mach build' }
-if ($Package) { $steps += './mach package'; $steps += './mach build installer' }
+if ($Package) { $steps += './mach package'; $steps += "bash '$project/scripts/make-installer.sh' '$ff'" }
 if ($Run) { $steps += './mach run' }
 
 $cmd = "set -e; cd '$ff'; " + ($steps -join '; ')

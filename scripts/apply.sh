@@ -64,6 +64,13 @@ p.write_text(s, encoding="utf-8", newline="\n")
 EOF2
 grep -q 'skin/boreal.css' browser/base/content/browser.xhtml
 
+echo "[boreal] installer wrapper (name, version, icon)"
+"$PY" "$ROOT/scripts/rebrand_sfx.py" \
+  "$(cygpath -m "$FF/other-licenses/7zstub/firefox/7zSD.Win32.sfx")" \
+  "$(cygpath -m "$FF/$B/firefox.ico")" \
+  "$(tr -d '[:space:]' < browser/config/version_display.txt)" \
+  "$(cygpath -m "$HOME/.mozbuild/clang/bin/llvm-rc.exe")"
+
 shopt -s nullglob
 for patch in "$ROOT"/patches/*.patch; do
   echo "[boreal] patch $(basename "$patch")"

@@ -33,7 +33,7 @@ This folder is the source of truth: never edit the checkout directly; edit here 
 .\scripts\build.ps1            # apply + full build
 .\scripts\build.ps1 -Run       # apply + build + launch
 .\scripts\build.ps1 -UiOnly    # apply + fast rebuild of the interface only
-.\scripts\build.ps1 -Package   # also produce an installer/zip in obj-boreal\dist
+.\scripts\build.ps1 -Package   # also build the installer and portable zip (obj-boreal\dist)
 ```
 
 ## Updating to a new Firefox release
@@ -60,3 +60,14 @@ Measured on a fresh profile idling on `about:blank` (DNS log, 60 s). No telemetr
 | `aus5.mozilla.org`, `ciscobinary.openh264.org`, `update.googleapis.com`, `edgedl.me.gvt1.com` | Downloads OpenH264 (video calls) and Widevine (Netflix, Spotify) | `media.gmp-provider.enabled` = false, breaks DRM video |
 | `services.addons.mozilla.org` | Add-on updates | `extensions.update.enabled` = false |
 | `push.services.mozilla.com` | Web push notifications | `dom.push.enabled` = false |
+
+## Installer
+
+`build.ps1 -Package` produces, in `C:\boreal\firefox\obj-boreal\dist`:
+
+- `boreal-<version>.en-US.win64.installer.exe`: Windows installer (Start menu entry, uninstaller, set-as-default support).
+- `boreal-<version>.en-US.win64.zip`: portable copy; unzip anywhere and run `boreal.exe`.
+
+The installer carries Boreal's own name, publisher, version and icon, registers under `Software\Mozilla\Boreal`
+(so it never touches an installed Firefox), and its install and uninstall telemetry pings are removed (patch 0003).
+It is not code-signed, so Windows SmartScreen will warn the first time you run it.

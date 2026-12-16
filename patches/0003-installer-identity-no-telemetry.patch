@@ -1,0 +1,60 @@
+diff --git a/browser/installer/windows/app.tag b/browser/installer/windows/app.tag
+index 479d9f714a..9210f25164 100644
+--- a/browser/installer/windows/app.tag
++++ b/browser/installer/windows/app.tag
+@@ -1,4 +1,4 @@
+ ;!@Install@!UTF-8!
+-Title="Mozilla Firefox"
++Title="Boreal"
+ RunProgram="setup.exe"
+ ;!@InstallEnd@!
+\ No newline at end of file
+diff --git a/browser/installer/windows/nsis/defines.nsi.in b/browser/installer/windows/nsis/defines.nsi.in
+index 54c5d79c9d..36f8d78801 100644
+--- a/browser/installer/windows/nsis/defines.nsi.in
++++ b/browser/installer/windows/nsis/defines.nsi.in
+@@ -19,7 +19,7 @@
+ !endif
+ 
+ # These defines should match application.ini settings
+-!define AppName               "Firefox"
++!define AppName               "Boreal"
+ !define AppVersion            "@APP_VERSION@"
+ !define GREVersion            @MOZILLA_VERSION@
+ !define AB_CD                 "@AB_CD@"
+@@ -149,7 +149,7 @@ VIAddVersionKey "ProductVersion"  "${AppVersion}"
+ !define APPROXIMATE_REQUIRED_SPACE_MB "145"
+ 
+ # Constants for parts of the telemetry submission URL
+-!define TELEMETRY_BASE_URL https://incoming.telemetry.mozilla.org/submit
++!define TELEMETRY_BASE_URL ""
+ !define TELEMETRY_NAMESPACE firefox-installer
+ !define TELEMETRY_INSTALL_PING_VERSION 1
+ !define TELEMETRY_INSTALL_PING_DOCTYPE install
+diff --git a/browser/installer/windows/nsis/installer.nsi b/browser/installer/windows/nsis/installer.nsi
+index bdae08d333..63a2365a44 100755
+--- a/browser/installer/windows/nsis/installer.nsi
++++ b/browser/installer/windows/nsis/installer.nsi
+@@ -1032,6 +1032,8 @@ FunctionEnd
+ ; since we'd be double-counting the number of installations. The stub installer
+ ; is repsonsible for sending the ping in that case.
+ Function SendPingIfApplicable
++  ; Boreal: never send installer telemetry.
++  Return
+   ClearErrors
+   ${GetParameters} $0
+   ${GetOptions} $0 "/LaunchedFromStub" $0
+diff --git a/browser/installer/windows/nsis/uninstaller.nsi b/browser/installer/windows/nsis/uninstaller.nsi
+index 7a39e2f813..5a45fd8ded 100755
+--- a/browser/installer/windows/nsis/uninstaller.nsi
++++ b/browser/installer/windows/nsis/uninstaller.nsi
+@@ -372,7 +372,8 @@ Function un.SendUninstallPing
+     ; but this should be rare, and shouldn't affect the collection.
+     StrCpy $5 "${TELEMETRY_BASE_URL}/${TELEMETRY_UNINSTALL_PING_NAMESPACE}/$5/${TELEMETRY_UNINSTALL_PING_DOCTYPE}/${AppName}/$InstalledVersion/${UpdateChannel}/$InstalledBuildID?v=4"
+ 
+-    HttpPostFile::Post $6 "Content-Type: application/json$\r$\n" $5
++    ; Boreal: never send uninstall telemetry.
++    Push "disabled"
+     ; Pop the result. This could indicate an error if it's something other than
+     ; "success", but we don't have any recovery path here anyway.
+     Pop $5
