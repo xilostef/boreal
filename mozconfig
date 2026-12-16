@@ -1,0 +1,31 @@
+# Boreal build configuration (copied to the Firefox checkout as .mozconfig)
+
+ac_add_options --enable-application=browser
+mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/obj-boreal
+ac_add_options --enable-bootstrap
+
+# Identity
+ac_add_options --with-branding=browser/branding/boreal
+ac_add_options --with-app-name=boreal
+ac_add_options --with-app-basename=Boreal
+export MOZ_APP_REMOTINGNAME=boreal
+export MOZ_APP_VENDOR=Boreal
+
+# Performance: optimised release build with link-time optimisation
+ac_add_options --enable-release
+ac_add_options --enable-optimize
+ac_add_options --disable-debug
+ac_add_options --disable-debug-symbols
+ac_add_options --enable-lto=cross
+ac_add_options --enable-rust-simd
+
+# Lean: drop components that run in the background or phone home
+ac_add_options --disable-crashreporter
+ac_add_options --disable-updater
+ac_add_options --disable-maintenance-service
+ac_add_options --disable-default-browser-agent
+ac_add_options --disable-tests
+export MOZ_TELEMETRY_REPORTING=
+export MOZ_DATA_REPORTING=
+export MOZ_CRASHREPORTER=
+export MOZ_REQUIRE_SIGNING=1
