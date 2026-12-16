@@ -1,0 +1,63 @@
+
+/* ===== Boreal settings =====
+ * Appended to the settings page stylesheet. Removes Mozilla services, promotions,
+ * experiments and on-device AI controls; keeps everything a user needs. */
+
+/* Categories that only exist for Mozilla services or experiments */
+#category-ai-features,
+#category-experimental,
+#category-about-firefox,
+#category-more-from-mozilla,
+#addonsButton + .sidebar-footer-link,
+.sidebar-footer-list > :is(#helpButton, [href*="support.mozilla.org"]),
+moz-page-nav-button[support-page],
+moz-page-nav-button[href*="support.mozilla.org"] {
+  display: none !important;
+}
+
+/* Groups: Mozilla account and sync, backups, referrals, icon picker, telemetry,
+   Mozilla VPN, Firefox Suggest, feature recommendations, promotions, updates */
+setting-group:is(
+  [groupid="account"],
+  [groupid="accountDisabled"],
+  [groupid="sync"],
+  [groupid="backup"],
+  [groupid="referrals"],
+  [groupid="browserIconEntry"],
+  [groupid="browserIconBasic"],
+  [groupid="browserIconBonus"],
+  [groupid="dataCollection"],
+  [groupid="ipprotection"],
+  [groupid="vpnSiteRules"],
+  [groupid="etpBanner"],
+  [groupid="firefoxSuggest"],
+  [groupid="recommendations"],
+  [groupid="moreFromMozillaPromo"],
+  [groupid="moreFromMozillaProducts"],
+  [groupid="updates"],
+  [groupid="support"],
+  [groupid="newsletter"],
+  [groupid="aiControlsDescription"],
+  [groupid="aiStatesDescription"]
+) {
+  display: none !important;
+}
+
+/* Legacy sections that still use ids */
+#dataCollectionGroup,
+#mozillaProductsGroup,
+#fxaGroup,
+#noFxaAccount,
+#hasFxaAccount,
+#updateApp,
+#moreFromMozillaCategory,
+#firefoxSuggestContainer,
+#etpStatusBanner {
+  display: none !important;
+}
+
+/* Calm, frosted cards */
+setting-group,
+moz-card {
+  --card-border-radius: 12px;
+}

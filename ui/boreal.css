@@ -266,3 +266,124 @@ panel {
 #PanelUI-menu-button {
   fill: var(--boreal-ink) !important;
 }
+
+/* =====================================================================
+ * Boreal identity layer: own icon set, typography, panels and glow
+ * ===================================================================== */
+
+:root {
+  font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif !important;
+}
+
+/* Soft aurora glow behind the window frame */
+#navigator-toolbox,
+#sidebar-main,
+sidebar-main {
+  background:
+    radial-gradient(420px 160px at 0% 0%, rgba(92, 242, 176, 0.10), transparent 70%),
+    radial-gradient(520px 180px at 60% 0%, rgba(154, 124, 255, 0.08), transparent 70%),
+    var(--boreal-night-0) !important;
+}
+
+/* ---------- Boreal icon set ---------- */
+#back-button { list-style-image: url("chrome://browser/skin/boreal/icons/back.svg") !important; }
+#forward-button { list-style-image: url("chrome://browser/skin/boreal/icons/forward.svg") !important; }
+#reload-button { list-style-image: url("chrome://browser/skin/boreal/icons/reload.svg") !important; }
+#stop-button { list-style-image: url("chrome://browser/skin/boreal/icons/stop.svg") !important; }
+#sidebar-button { list-style-image: url("chrome://browser/skin/boreal/icons/sidebar.svg") !important; }
+#PanelUI-menu-button { list-style-image: url("chrome://browser/skin/boreal/icons/menu.svg") !important; }
+#unified-extensions-button { list-style-image: url("chrome://browser/skin/boreal/icons/extensions.svg") !important; }
+#alltabs-button { list-style-image: url("chrome://browser/skin/boreal/icons/tabs.svg") !important; }
+#tabs-newtab-button,
+#vertical-tabs-newtab-button,
+#new-tab-button { list-style-image: url("chrome://browser/skin/boreal/icons/newtab.svg") !important; }
+
+#nav-bar toolbarbutton .toolbarbutton-icon {
+  -moz-context-properties: fill, fill-opacity !important;
+  transition: fill 120ms ease, transform 120ms ease;
+}
+#nav-bar toolbarbutton:not([disabled]):hover .toolbarbutton-icon {
+  fill: var(--boreal-cyan) !important;
+}
+#nav-bar toolbarbutton:not([disabled]):active .toolbarbutton-icon {
+  transform: scale(0.9);
+}
+
+/* ---------- Panels and menus: frosted glass with an aurora edge ---------- */
+panel[type="arrow"]::part(content),
+menupopup::part(content) {
+  background-color: rgba(13, 19, 38, 0.92) !important;
+  border: 1px solid var(--boreal-frost-strong) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+}
+panel[type="arrow"]::part(content) {
+  border-top: 2px solid transparent !important;
+  background:
+    linear-gradient(rgba(13, 19, 38, 0.96), rgba(13, 19, 38, 0.96)) padding-box,
+    var(--boreal-aurora) border-box !important;
+}
+menupopup > menuitem,
+menupopup > menu {
+  border-radius: 8px !important;
+  margin-inline: 4px !important;
+}
+menupopup > menuitem[_moz-menuactive],
+menupopup > menu[_moz-menuactive] {
+  background-color: var(--boreal-frost-strong) !important;
+}
+
+/* App menu headed by the Boreal mark */
+#appMenu-mainView .panel-subview-body::before {
+  content: "";
+  display: block;
+  height: 46px;
+  margin: 4px 8px 8px;
+  border-radius: 10px;
+  background:
+    url("chrome://branding/content/about-wordmark.svg") 58px center / auto 22px no-repeat,
+    url("chrome://branding/content/about-logo.svg") 14px center / 30px 30px no-repeat,
+    linear-gradient(90deg, rgba(92, 242, 176, 0.14), rgba(60, 200, 224, 0.08) 50%, rgba(154, 124, 255, 0.14));
+  -moz-context-properties: fill;
+  fill: var(--boreal-ink);
+}
+
+/* Tooltips */
+tooltip {
+  appearance: none !important;
+  background-color: var(--boreal-night-2) !important;
+  color: var(--boreal-ink) !important;
+  border: 1px solid var(--boreal-frost-strong) !important;
+  border-radius: 8px !important;
+  padding: 5px 9px !important;
+}
+
+/* ---------- Link status bubble ---------- */
+#statuspanel {
+  margin: 0 0 10px 10px !important;
+}
+#statuspanel-label {
+  background-color: rgba(13, 19, 38, 0.92) !important;
+  color: var(--boreal-ink) !important;
+  border: 1px solid var(--boreal-frost-strong) !important;
+  border-radius: 999px !important;
+  padding: 4px 12px !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* ---------- Find bar ---------- */
+findbar {
+  background-color: var(--boreal-night-1) !important;
+  border-top: 1px solid var(--boreal-frost) !important;
+}
+
+/* ---------- Thin scrollbars in the interface ---------- */
+:root {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(196, 226, 255, 0.25) transparent;
+}
+
+/* ---------- Boreal AI sidebar ---------- */
+#sidebar-box[sidebarcommand="viewGenaiChatSidebar"] #sidebar {
+  background-color: var(--boreal-night-1) !important;
+}

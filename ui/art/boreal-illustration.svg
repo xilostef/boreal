@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240">
+  <defs>
+    <linearGradient id="aur" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5cf2b0"/>
+      <stop offset=".5" stop-color="#3cc8e0"/>
+      <stop offset="1" stop-color="#9a7cff"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+  </defs>
+  <path d="M10 92 C 80 30, 150 120, 220 60 S 300 40, 312 34" stroke="url(#aur)" stroke-width="20" fill="none" opacity=".75" filter="url(#soft)"/>
+  <path d="M10 120 C 90 80, 160 140, 240 100 S 300 86, 312 80" stroke="url(#aur)" stroke-width="10" fill="none" opacity=".55" filter="url(#soft)"/>
+  <circle cx="60" cy="40" r="2.2" fill="#c8dcff"/>
+  <circle cx="250" cy="28" r="2.6" fill="#c8dcff"/>
+  <circle cx="285" cy="70" r="1.6" fill="#c8dcff"/>
+  <path d="M30 216 L112 120 L152 160 L204 98 L296 216 Z" fill="#d8e8fb"/>
+  <path d="M152 160 L204 98 L192 116 L172 146 Z" fill="#a9c3e6"/>
+  <path d="M204 98 L222 122 L210 118 L200 132 L192 116 Z" fill="#ffffff"/>
+  <rect x="24" y="214" width="278" height="4" rx="2" fill="url(#aur)" opacity=".8"/>
+</svg>

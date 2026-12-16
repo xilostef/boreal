@@ -1,0 +1,86 @@
+/* ===== Boreal new tab =====
+ * Loaded after the new tab page's own styles. Pure CSS: no extra scripts or requests. */
+
+:root {
+  --boreal-night-0: #080c1a;
+  --boreal-night-1: #0d1326;
+  --boreal-frost: rgba(196, 226, 255, 0.08);
+  --boreal-frost-strong: rgba(196, 226, 255, 0.16);
+  --boreal-ink: #e6eefc;
+  --boreal-ink-dim: #93a3c4;
+  --newtab-background-color: var(--boreal-night-1) !important;
+  --newtab-background-color-secondary: rgba(20, 28, 53, 0.75) !important;
+  --newtab-text-primary-color: var(--boreal-ink) !important;
+  --newtab-text-secondary-color: var(--boreal-ink-dim) !important;
+  color-scheme: dark;
+}
+
+body {
+  background:
+    radial-gradient(60% 45% at 20% -5%, rgba(92, 242, 176, 0.20), transparent 70%),
+    radial-gradient(55% 40% at 55% -10%, rgba(60, 200, 224, 0.18), transparent 70%),
+    radial-gradient(50% 45% at 90% -5%, rgba(154, 124, 255, 0.20), transparent 70%),
+    linear-gradient(180deg, var(--boreal-night-1), var(--boreal-night-0)) !important;
+  background-attachment: fixed !important;
+}
+
+/* Logo and wordmark */
+.logo-and-wordmark {
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 14px !important;
+}
+.logo-and-wordmark .logo {
+  width: 96px !important;
+  height: 96px !important;
+  background-size: 96px !important;
+  filter: drop-shadow(0 8px 30px rgba(60, 200, 224, 0.35));
+}
+.logo-and-wordmark .wordmark {
+  display: block !important;
+  width: 180px !important;
+  height: 40px !important;
+  background-image: url("chrome://branding/content/about-wordmark.svg") !important;
+  background-size: contain !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  -moz-context-properties: fill;
+  fill: var(--boreal-ink) !important;
+}
+
+/* Frosted search */
+.search-wrapper .search-inner-wrapper,
+.search-handoff-button,
+.search-wrapper input {
+  border-radius: 999px !important;
+  background-color: rgba(20, 28, 53, 0.65) !important;
+  border: 1px solid var(--boreal-frost-strong) !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35) !important;
+  backdrop-filter: blur(12px);
+}
+.search-wrapper .search-handoff-button:hover,
+.search-wrapper input:focus {
+  border-color: #3cc8e0 !important;
+  outline: none !important;
+}
+
+/* Shortcut tiles */
+.top-site-outer .tile {
+  border-radius: 14px !important;
+  background-color: var(--boreal-frost) !important;
+  border: 1px solid var(--boreal-frost) !important;
+  box-shadow: none !important;
+}
+.top-site-outer:hover .tile {
+  background-color: var(--boreal-frost-strong) !important;
+}
+
+/* Remove the customize panel button and Firefox-only promos */
+.personalizeButtonWrapper,
+.personalize-button,
+.firefox-logo,
+.pocket-logo,
+.ds-signup,
+.ds-collection-card {
+  display: none !important;
+}

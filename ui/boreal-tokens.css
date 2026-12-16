@@ -1,0 +1,41 @@
+
+/* ===== Boreal palette =====
+ * Appended to Firefox's shared design tokens, so every built-in page, dialog and panel
+ * (settings, new tab, add-ons, about: pages, the toolbar) uses Boreal's colours.
+ * Firefox's violet accent scale is remapped to an aurora teal scale. */
+:root {
+  --color-violet-0: #e8fcff;
+  --color-violet-5: #d4f8fd;
+  --color-violet-10: #b9f2fb;
+  --color-violet-20: #8ee7f4;
+  --color-violet-30: #5fd8ea;
+  --color-violet-40: #3cc8e0;
+  --color-violet-50: #1fa8c5;
+  --color-violet-60: #15889f;
+  --color-violet-70: #0f6b80;
+  --color-violet-80: #0b5162;
+  --color-violet-90: #083a47;
+  --color-violet-100: #052630;
+  --color-violet-desaturated-20: #b6d6dd;
+
+  --color-accent-primary: light-dark(#13869f, #5fd8ea);
+  --color-accent-primary-hover: light-dark(#0f6b80, #8ee7f4);
+  --color-accent-primary-active: light-dark(#0b5162, #b9f2fb);
+  --focus-outline-color: light-dark(#13869f, #5fd8ea);
+  --font-family-system: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background-color-canvas: #0d1326;
+    --background-color-box: #141c35;
+    --background-color-overlay: rgba(8, 12, 26, 0.6);
+    --border-color: rgba(196, 226, 255, 0.12);
+    --border-color-card: rgba(196, 226, 255, 0.10);
+    --text-color: #e6eefc;
+    --text-color-deemphasized: #93a3c4;
+    --button-background-color: rgba(196, 226, 255, 0.08);
+    --button-background-color-hover: rgba(196, 226, 255, 0.14);
+    --button-text-color-primary: #06131a;
+  }
+}

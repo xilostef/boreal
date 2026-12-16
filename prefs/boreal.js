@@ -73,8 +73,6 @@ pref("startup.homepage_welcome_url", "");
 pref("startup.homepage_welcome_url.additional", "");
 pref("startup.homepage_override_url", "");
 pref("browser.uitour.enabled", false);
-pref("browser.ml.chat.enabled", false);
-pref("browser.ml.chat.sidebar", false);
 pref("browser.ml.enable", false);
 pref("browser.tabs.groups.smart.enabled", false);
 pref("identity.fxaccounts.enabled", false);
@@ -118,7 +116,6 @@ pref("browser.newtab.preload", false);
 pref("browser.translations.automaticallyPopup", false);
 
 // ---------- Privacy-respecting defaults ----------
-pref("browser.contentblocking.category", "strict");
 pref("privacy.globalprivacycontrol.enabled", true);
 pref("network.http.referer.XOriginTrimmingPolicy", 2);
 
@@ -126,7 +123,7 @@ pref("network.http.referer.XOriginTrimmingPolicy", 2);
 pref("sidebar.revamp", true);
 pref("sidebar.verticalTabs", true);
 pref("sidebar.visibility", "always-show");
-pref("sidebar.main.tools", "history,bookmarks");
+pref("sidebar.main.tools", "aichat,history,bookmarks");
 pref("sidebar.verticalTabs.dragToPinPromo.dismissed", true);
 pref("browser.toolbars.bookmarks.visibility", "never");
 pref("browser.tabs.inTitlebar", 1);
@@ -136,3 +133,36 @@ pref("browser.theme.toolbar-theme", 0);
 pref("layout.css.prefers-color-scheme.content-override", 2);
 pref("browser.startup.page", 3);
 pref("browser.newtabpage.activity-stream.newtabWallpapers.enabled", false);
+
+// ---------- Tracking protection ----------
+// Standard mode: blocks known trackers and keeps every site working.
+// (Strict breaks some logins and embedded media; users can switch in Settings.)
+
+// ---------- Password breach checks (Mozilla Monitor) off ----------
+pref("signon.management.page.breach-alerts.enabled", false);
+pref("signon.management.page.vulnerable-passwords.enabled", false);
+pref("signon.firefoxRelay.showToAllBrowsers", false);
+
+// ---------- AI: cloud chat in the sidebar, nothing running on this computer ----------
+// Boreal AI = the sidebar chat, defaulting to Duck.ai (free, no account, anonymised).
+pref("browser.ml.chat.enabled", true);
+pref("browser.ml.chat.sidebar", true);
+pref("browser.ml.chat.provider", "https://duck.ai/chat");
+pref("browser.ml.chat.providers", "duckai,claude,chatgpt,gemini,lechat");
+pref("browser.ml.chat.shortcuts", true);
+pref("browser.ml.chat.page.footerBadge", false);
+pref("browser.ml.chat.page.menuBadge", false);
+pref("browser.ai.control.sidebarChatbot", "enabled");
+// On-device AI features (models downloaded to and run on this PC): blocked.
+pref("browser.ai.control.linkPreviewKeyPoints", "blocked");
+pref("browser.ai.control.smartTabGroups", "blocked");
+pref("browser.ai.control.pdfjsAltText", "blocked");
+pref("browser.ai.control.smartWindow", "blocked");
+pref("browser.ai.control.generatedWidgets", "blocked");
+pref("browser.smartwindow.enabled", false);
+pref("browser.ml.linkPreview.enabled", false);
+pref("pdfjs.enableAltText", false);
+
+// ---------- Settings page ----------
+pref("browser.preferences.experimental.hidden", true);
+pref("browser.backup.preferences.ui.enabled", false);

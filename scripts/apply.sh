@@ -11,7 +11,7 @@ cd "$FF"
 
 echo "[boreal] resetting checkout to pristine Firefox (build output is kept)"
 git checkout -q -- .
-rm -rf browser/branding/boreal browser/app/profile/boreal.js browser/themes/shared/boreal.css
+git clean -fdq -- browser toolkit ipc other-licenses
 
 echo "[boreal] build config"
 cp "$ROOT/mozconfig" .mozconfig
@@ -63,6 +63,51 @@ s = s.replace(anchor, anchor + '  <link rel="stylesheet" href="chrome://browser/
 p.write_text(s, encoding="utf-8", newline="\n")
 EOF2
 grep -q 'skin/boreal.css' browser/base/content/browser.xhtml
+
+echo "[boreal] icon set and artwork"
+mkdir -p browser/themes/shared/boreal/icons
+cp "$ROOT"/ui/icons/*.svg browser/themes/shared/boreal/icons/
+cp "$ROOT"/ui/art/*.svg browser/themes/shared/boreal/
+jarlines=""
+for f in "$ROOT"/ui/icons/*.svg; do
+  n=$(basename "$f")
+  jarlines+="  skin/classic/browser/boreal/icons/$n (../shared/boreal/icons/$n)\n"
+done
+sed -i "s|^\(  skin/classic/browser/boreal.css .*\)$|\1\n${jarlines%\\n}|" browser/themes/shared/jar.inc.mn
+
+echo "[boreal] replace fox and mascot artwork"
+"$PY" "$ROOT/scripts/replace_foxes.py" "$(cygpath -m "$FF")" "$(cygpath -m "$ROOT/ui/art")" "$(cygpath -m "$FF/$B/default256.png")"
+
+cp "$ROOT/ui/art/shield-check.svg" "$ROOT/ui/art/shield-alert.svg" toolkit/themes/shared/illustrations/
+
+echo "[boreal] palette for all built-in pages"
+cat "$ROOT/ui/boreal-tokens.css" >> toolkit/themes/shared/design-system/dist/tokens-shared.css
+
+echo "[boreal] settings page"
+cat "$ROOT/ui/boreal-prefs.css" >> browser/themes/shared/preferences/preferences.css
+
+echo "[boreal] new tab page"
+NT=browser/extensions/newtab
+cp "$ROOT/ui/boreal-newtab.css" $NT/data/content/boreal-newtab.css
+sed -i 's|^\(  builtin-addons/newtab/data/content/bundled-renderer.css .*\)$|\1\n  builtin-addons/newtab/data/content/boreal-newtab.css (./data/content/boreal-newtab.css)|' $NT/addon-jar.mn
+for html in $NT/prerendered/*.html $NT/data/content/*.html; do
+  "$PY" - "$html" <<'EOF3'
+import sys, pathlib, re
+p = pathlib.Path(sys.argv[1]); s = p.read_text(encoding="utf-8")
+link = '\n    <link rel="stylesheet" href="chrome://newtab/content/content/boreal-newtab.css" />'
+s2 = re.sub(r'(</head>)', link + r'\n  \1', s, count=1)
+if s2 != s:
+    p.write_text(s2, encoding="utf-8", newline="\n")
+EOF3
+done
+cat "$ROOT/ui/boreal-newtab.css" >> $NT/data/content/bundled-renderer.css
+
+echo "[boreal] wording"
+L=browser/locales/en-US/browser
+sed -i -E '/^\s*#/!{s/Firefox Home/Boreal Home/g; s/Firefox View/Boreal View/g; s/Firefox Translations/Boreal Translations/g; s/Firefox Screenshots/Boreal Screenshots/g}' $(grep -rlE 'Firefox (Home|View|Translations|Screenshots)' $L browser/branding/boreal toolkit/locales/en-US --include=*.ftl)
+sed -i "s/= Account and sync$/= General/" $L/preferences/preferences.ftl
+sed -i -E 's/an AI Chatbot/Boreal AI/g; s/AI [Cc]hatbot/Boreal AI/g' $L/sidebar.ftl $L/genai.ftl
+sed -i "s/Choose a chatbot/Choose an AI/g" $L/genai.ftl
 
 echo "[boreal] installer wrapper (name, version, icon)"
 "$PY" "$ROOT/scripts/rebrand_sfx.py" \
