@@ -1,0 +1,62 @@
+diff --git a/browser/app/module.ver b/browser/app/module.ver
+index 5ef8d2a02a..b3d881bf88 100644
+--- a/browser/app/module.ver
++++ b/browser/app/module.ver
+@@ -1,8 +1,8 @@
+-WIN32_MODULE_COMPANYNAME=Mozilla Corporation
+-WIN32_MODULE_COPYRIGHT=©Firefox and Mozilla Developers; available under the MPL 2 license.
++WIN32_MODULE_COMPANYNAME=Boreal
++WIN32_MODULE_COPYRIGHT=Boreal, built on Mozilla Firefox source; available under the MPL 2 license.
+ WIN32_MODULE_PRODUCTVERSION=@MOZ_APP_WINVERSION@
+ WIN32_MODULE_PRODUCTVERSION_STRING=@MOZ_APP_VERSION@
+-WIN32_MODULE_TRADEMARKS=Firefox is a Trademark of The Mozilla Foundation.
++WIN32_MODULE_TRADEMARKS=Firefox is a trademark of the Mozilla Foundation. Boreal is not affiliated with Mozilla.
+ WIN32_MODULE_DESCRIPTION=@MOZ_APP_DISPLAYNAME@
+ WIN32_MODULE_PRODUCTNAME=@MOZ_APP_DISPLAYNAME@
+ WIN32_MODULE_NAME=@MOZ_APP_DISPLAYNAME@
+diff --git a/browser/app/pbproxy/module.ver b/browser/app/pbproxy/module.ver
+index 5ef8d2a02a..b3d881bf88 100644
+--- a/browser/app/pbproxy/module.ver
++++ b/browser/app/pbproxy/module.ver
+@@ -1,8 +1,8 @@
+-WIN32_MODULE_COMPANYNAME=Mozilla Corporation
+-WIN32_MODULE_COPYRIGHT=©Firefox and Mozilla Developers; available under the MPL 2 license.
++WIN32_MODULE_COMPANYNAME=Boreal
++WIN32_MODULE_COPYRIGHT=Boreal, built on Mozilla Firefox source; available under the MPL 2 license.
+ WIN32_MODULE_PRODUCTVERSION=@MOZ_APP_WINVERSION@
+ WIN32_MODULE_PRODUCTVERSION_STRING=@MOZ_APP_VERSION@
+-WIN32_MODULE_TRADEMARKS=Firefox is a Trademark of The Mozilla Foundation.
++WIN32_MODULE_TRADEMARKS=Firefox is a trademark of the Mozilla Foundation. Boreal is not affiliated with Mozilla.
+ WIN32_MODULE_DESCRIPTION=@MOZ_APP_DISPLAYNAME@
+ WIN32_MODULE_PRODUCTNAME=@MOZ_APP_DISPLAYNAME@
+ WIN32_MODULE_NAME=@MOZ_APP_DISPLAYNAME@
+diff --git a/browser/installer/windows/nsis/shared.nsh b/browser/installer/windows/nsis/shared.nsh
+index 8cd458bc30..11dacba6d1 100755
+--- a/browser/installer/windows/nsis/shared.nsh
++++ b/browser/installer/windows/nsis/shared.nsh
+@@ -701,7 +701,7 @@ FunctionEnd
+     ${WriteRegStr2} $RegHive "$0" "DisplayName" "${BrandFullNameInternal}$3 (${ARCH} ${AB_CD})" 0
+     ${WriteRegStr2} $RegHive "$0" "HelpLink" "${HelpLink}" 0
+     ${WriteRegStr2} $RegHive "$0" "InstallLocation" "$8" 0
+-    ${WriteRegStr2} $RegHive "$0" "Publisher" "Mozilla" 0
++    ${WriteRegStr2} $RegHive "$0" "Publisher" "Boreal" 0
+     ${WriteRegStr2} $RegHive "$0" "UninstallString" "$\"$8\uninstall\helper.exe$\"" 0
+     DeleteRegValue SHCTX "$0" "URLInfoAbout"
+ ; Don't add URLUpdateInfo which is the release notes url except for the release
+diff --git a/ipc/app/module.ver b/ipc/app/module.ver
+index 8abbd23f0e..2ab03028fb 100644
+--- a/ipc/app/module.ver
++++ b/ipc/app/module.ver
+@@ -1,6 +1,6 @@
+-WIN32_MODULE_COMPANYNAME=Mozilla Corporation
+-WIN32_MODULE_PRODUCTVERSION=@MOZ_APP_WINVERSION@
+-WIN32_MODULE_PRODUCTVERSION_STRING=@MOZ_APP_VERSION@
+-WIN32_MODULE_DESCRIPTION=Plugin Container for @MOZ_APP_DISPLAYNAME@
+-WIN32_MODULE_PRODUCTNAME=@MOZ_APP_DISPLAYNAME@
+-WIN32_MODULE_NAME=@MOZ_APP_DISPLAYNAME@
++WIN32_MODULE_COMPANYNAME=Boreal
++WIN32_MODULE_PRODUCTVERSION=@MOZ_APP_WINVERSION@
++WIN32_MODULE_PRODUCTVERSION_STRING=@MOZ_APP_VERSION@
++WIN32_MODULE_DESCRIPTION=Plugin Container for @MOZ_APP_DISPLAYNAME@
++WIN32_MODULE_PRODUCTNAME=@MOZ_APP_DISPLAYNAME@
++WIN32_MODULE_NAME=@MOZ_APP_DISPLAYNAME@

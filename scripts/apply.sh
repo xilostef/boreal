@@ -77,4 +77,9 @@ for patch in "$ROOT"/patches/*.patch; do
   git apply --whitespace=nowarn "$patch"
 done
 
+# Executable version resources are generated once and don't track module.ver: force regeneration.
+rm -f obj-boreal/browser/app/*.exe.rc obj-boreal/browser/app/*.exe.res \
+      obj-boreal/browser/app/pbproxy/*.exe.rc obj-boreal/browser/app/pbproxy/*.exe.res \
+      obj-boreal/ipc/app/*.exe.rc obj-boreal/ipc/app/*.exe.res
+
 echo "[boreal] applied to $FF"
