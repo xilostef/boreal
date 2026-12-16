@@ -32,5 +32,7 @@ if ($Run) { $steps += './mach run' }
 
 $cmd = "set -e; cd '$ff'; " + ($steps -join '; ')
 Write-Host "[boreal] $cmd"
-& $bash -l -c $cmd
+# MozillaBuild's login shell writes harmless noise to stderr; don't let PowerShell treat it as fatal.
+$ErrorActionPreference = 'Continue'
+& $bash -l -c "$cmd 2>&1"
 if ($LASTEXITCODE -ne 0) { throw "Boreal build failed (exit $LASTEXITCODE)" }

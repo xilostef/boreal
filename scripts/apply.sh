@@ -42,7 +42,7 @@ sed -i \
 sed -i \
   -e 's|"https://nightly.mozilla.org"|""|g' \
   $B/pref/firefox-branding.js
-sed -i -e 's/#130829/#0d1326/' $B/content/aboutDialog.css
+cat "$ROOT/branding/content/aboutDialog-boreal.css" >> $B/content/aboutDialog.css
 
 echo "[boreal] default preferences"
 cp "$ROOT/prefs/boreal.js" browser/app/profile/boreal.js

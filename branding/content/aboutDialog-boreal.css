@@ -1,0 +1,16 @@
+
+/* Boreal: palette, and no Mozilla community, donation, feedback, terms or privacy links.
+   The license link stays: the MPL requires it. */
+@media not ((prefers-contrast) and (prefers-color-scheme: light)) {
+  #aboutDialogContainer { background-color: #0d1326; }
+  #bottomBox { background-color: rgba(8, 12, 26, 0.6); }
+}
+#communityDesc,
+#contributeDesc,
+#contributeDescReferrals,
+#communityExperimentalDesc,
+#aboutDialogHelpLink,
+#submit-feedback,
+.bottom-link[href*="mozilla.org"] {
+  display: none !important;
+}

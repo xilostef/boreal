@@ -46,6 +46,9 @@ pref("browser.newtabpage.activity-stream.showSponsoredCheckboxes", false);
 pref("browser.newtabpage.activity-stream.feeds.section.topstories", false);
 pref("browser.newtabpage.activity-stream.feeds.topsites", true);
 pref("browser.newtabpage.activity-stream.default.sites", "");
+pref("browser.topsites.useRemoteSetting", false);
+pref("browser.topsites.contile.enabled", false);
+pref("browser.topsites.contile.endpoint", "");
 pref("browser.newtabpage.activity-stream.showWeather", false);
 pref("browser.newtabpage.activity-stream.feeds.weatherfeed", false);
 pref("browser.newtabpage.activity-stream.asrouter.userprefs.cfr.addons", false);
@@ -80,6 +83,9 @@ pref("browser.contentblocking.report.monitor.enabled", false);
 
 // ---------- Fewer background connections ----------
 pref("network.connectivity-service.enabled", false);
+// Don't pre-connect to the search engine just because the address bar got focus.
+pref("browser.urlbar.speculativeConnect.enabled", false);
+pref("browser.places.speculativeConnect.enabled", false);
 pref("network.captive-portal-service.enabled", false);
 pref("browser.safebrowsing.downloads.remote.enabled", false);
 pref("extensions.update.autoUpdateDefault", true);
@@ -121,6 +127,7 @@ pref("sidebar.revamp", true);
 pref("sidebar.verticalTabs", true);
 pref("sidebar.visibility", "always-show");
 pref("sidebar.main.tools", "history,bookmarks");
+pref("sidebar.verticalTabs.dragToPinPromo.dismissed", true);
 pref("browser.toolbars.bookmarks.visibility", "never");
 pref("browser.tabs.inTitlebar", 1);
 pref("browser.compactmode.show", true);

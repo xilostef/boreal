@@ -167,6 +167,14 @@ sidebar-main {
     var(--boreal-night-2) !important;
 }
 
+/* Firefox's selected-tab gradient border, re-coloured as an aurora */
+.tabbrowser-tab,
+#tabbrowser-tabs {
+  --tab-border-color-selected: var(--boreal-cyan) !important;
+  --tab-border-color-selected-leading: var(--boreal-green) !important;
+  --tab-border-color-selected-trailing: var(--boreal-violet) !important;
+}
+
 /* The aurora mark on the active tab */
 .tabbrowser-tab[selected] .tab-background::before {
   content: "";
@@ -236,6 +244,16 @@ sidebar-main {
 .browserStack,
 .browserContainer {
   background: var(--boreal-night-1) !important;
+}
+
+/* ---------- Remove Mozilla service links and promotions from menus ---------- */
+#appMenu-nova-switch-device-promo,
+#helpSwitchDevice, #appMenu_helpSwitchDevice,
+#feedbackPage, #appMenu_feedbackPage,
+#menu_referralsPage, #appMenu_menu_referralsPage,
+#menu_openHelp, #appMenu_menu_openHelp,
+#help_reportBrokenSite, #appMenu_help_reportBrokenSite {
+  display: none !important;
 }
 
 /* ---------- Menus and panels ---------- */

@@ -49,3 +49,14 @@ Firefox ships security releases roughly every four weeks; rebuild each time:
 
 Boreal is not affiliated with Mozilla. Firefox's name and logo are Mozilla trademarks and are not used in Boreal's branding.
 The source code is under the Mozilla Public License 2.0.
+
+## What Boreal connects to on its own
+
+Measured on a fresh profile idling on `about:blank` (DNS log, 60 s). No telemetry, studies, sponsored-tile or location endpoints are contacted.
+
+| Host | Why | Turn off with |
+|---|---|---|
+| `firefox.settings.services.mozilla.com` (+ signature/attachment CDNs) | Certificate revocation, malware and add-on blocklists | Not recommended: security |
+| `aus5.mozilla.org`, `ciscobinary.openh264.org`, `update.googleapis.com`, `edgedl.me.gvt1.com` | Downloads OpenH264 (video calls) and Widevine (Netflix, Spotify) | `media.gmp-provider.enabled` = false, breaks DRM video |
+| `services.addons.mozilla.org` | Add-on updates | `extensions.update.enabled` = false |
+| `push.services.mozilla.com` | Web push notifications | `dom.push.enabled` = false |
