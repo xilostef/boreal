@@ -9,7 +9,10 @@ Not code-signed yet, so Windows SmartScreen will warn on first run ("More info" 
 
 - **Boreal AI** in the sidebar: free cloud AI chat with [Duck.ai](https://duck.ai) by default (no account, anonymised).
   Claude, ChatGPT, Gemini and Le Chat are one click away. Nothing runs on your computer: on-device AI features are off.
-- **No telemetry, no promotions**: telemetry, studies, sponsored content, Pocket, VPN/Relay promos and installer pings removed.
+- **No telemetry, no promotions**: telemetry upload, health report, crash reporter and studies are compiled out;
+  every remaining data-collection setting is locked off. No sponsored content, Pocket, VPN/Relay promos or installer pings.
+- **Strong tracker blocking**: Strict tracking protection with fingerprinting protection, HTTPS-first, and
+  [uBlock Origin](https://github.com/gorhill/uBlock) (GPLv3, unmodified, signed by Mozilla) preinstalled.
 - **Lighter**: fewer content processes, earlier tab unloading, no updater or background services.
 - **Own identity**: polar-night interface with aurora accents, vertical tab rail, custom icons, trimmed settings, no fox mascots.
 - **Full web compatibility**: the Gecko engine is unchanged.
@@ -56,6 +59,13 @@ Firefox ships security releases roughly every four weeks; rebuild each time:
 ```powershell
 .\scripts\update-firefox.ps1   # fetch the newest release tag, re-apply Boreal, rebuild
 ```
+
+## Extensions
+
+Boreal uses Firefox's engine, so it runs Firefox extensions, not Chrome Web Store ones.
+The extensions panel's **Get extensions** button opens addons.mozilla.org; installed extensions are
+managed in Settings > Extensions and themes. Bundled extensions live in `extensions/` and are
+installed into every new profile.
 
 ## Trademarks
 

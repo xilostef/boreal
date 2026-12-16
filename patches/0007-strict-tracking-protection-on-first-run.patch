@@ -1,0 +1,21 @@
+diff --git a/browser/components/protections/ContentBlockingPrefs.sys.mjs b/browser/components/protections/ContentBlockingPrefs.sys.mjs
+index 4b709b7476..a1eabeffa2 100644
+--- a/browser/components/protections/ContentBlockingPrefs.sys.mjs
++++ b/browser/components/protections/ContentBlockingPrefs.sys.mjs
+@@ -517,6 +517,16 @@ export let ContentBlockingPrefs = {
+   },
+ 
+   init() {
++    // Boreal: switch every profile to Strict once, the first time it runs Boreal,
++    // through the normal category mechanism (so Settings shows "Strict" and the
++    // user can still pick Standard or Custom afterwards). Custom setups are left alone.
++    const BOREAL_STRICT_APPLIED = "boreal.contentblocking.strictApplied";
++    if (!Services.prefs.getBoolPref(BOREAL_STRICT_APPLIED, false)) {
++      Services.prefs.setBoolPref(BOREAL_STRICT_APPLIED, true);
++      if (Services.prefs.getStringPref(this.PREF_CB_CATEGORY, "standard") != "custom") {
++        Services.prefs.setStringPref(this.PREF_CB_CATEGORY, "strict");
++      }
++    }
+     this.setPrefExpectationsAndUpdate();
+     this.matchCBCategory();
+ 

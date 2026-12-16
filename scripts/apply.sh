@@ -102,12 +102,31 @@ EOF3
 done
 cat "$ROOT/ui/boreal-newtab.css" >> $NT/data/content/bundled-renderer.css
 
+echo "[boreal] bundled extensions (installed into every new profile)"
+mkdir -p browser/app/distribution/extensions
+cp "$ROOT"/extensions/*.xpi browser/app/distribution/extensions/
+{
+  echo ""
+  echo "# Boreal: extensions bundled with the browser"
+  echo "FINAL_TARGET_FILES.distribution.extensions += ["
+  for x in "$ROOT"/extensions/*.xpi; do echo "    \"extensions/$(basename "$x")\","; done
+  echo "]"
+} >> browser/app/distribution/moz.build
+
 echo "[boreal] wording"
 L=browser/locales/en-US/browser
 sed -i -E '/^\s*#/!{s/Firefox Home/Boreal Home/g; s/Firefox View/Boreal View/g; s/Firefox Translations/Boreal Translations/g; s/Firefox Screenshots/Boreal Screenshots/g}' $(grep -rlE 'Firefox (Home|View|Translations|Screenshots)' $L browser/branding/boreal toolkit/locales/en-US --include=*.ftl)
 sed -i "s/= Account and sync$/= General/" $L/preferences/preferences.ftl
 sed -i -E 's/an AI Chatbot/Boreal AI/g; s/AI [Cc]hatbot/Boreal AI/g' $L/sidebar.ftl $L/genai.ftl
 sed -i "s/Choose a chatbot/Choose an AI/g" $L/genai.ftl
+# Extensions panel: its button opens the add-on store; managing is in Settings.
+sed -i -E \
+  -e '/^unified-extensions-manage-extensions =/{n;s/= Manage extensions/= Get extensions/}' \
+  -e 's/^(unified-extensions-empty-reason-zero-extensions-onboarding2 =).*/\1 No extensions yet/' \
+  -e 's/^(unified-extensions-empty-content-explain-extensions-onboarding2 =).*/\1 Get ad blockers, password managers and more from the add-on store. Manage them in Settings, under Extensions and themes./' \
+  -e 's/^(unified-extensions-empty-content-explain-manage2 =).*/\1 Manage them in Settings, under Extensions and themes./' \
+  -e 's/^(unified-extensions-empty-content-explain-enable2 =).*/\1 Enable them in Settings, under Extensions and themes./' \
+  $L/unifiedExtensions.ftl
 
 echo "[boreal] installer wrapper (name, version, icon)"
 "$PY" "$ROOT/scripts/rebrand_sfx.py" \

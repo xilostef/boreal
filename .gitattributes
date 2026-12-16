@@ -3,3 +3,4 @@
 *.ico binary
 *.bmp binary
 *.patch -text
+*.xpi binary

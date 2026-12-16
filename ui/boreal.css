@@ -18,7 +18,7 @@
   --boreal-violet: #9a7cff;
   --boreal-aurora: linear-gradient(90deg, var(--boreal-green), var(--boreal-cyan) 50%, var(--boreal-violet));
   --boreal-aurora-v: linear-gradient(180deg, var(--boreal-green), var(--boreal-cyan) 50%, var(--boreal-violet));
-  --boreal-radius: 10px;
+  --boreal-radius: 4px;
   --boreal-gap: 6px;
 
   /* Map onto Firefox's own theme variables */
@@ -50,8 +50,8 @@
   --chrome-content-separator-color: transparent !important;
   --button-hover-bgcolor: var(--boreal-frost) !important;
   --button-active-bgcolor: var(--boreal-frost-strong) !important;
-  --toolbarbutton-border-radius: 8px !important;
-  --tab-border-radius: 8px !important;
+  --toolbarbutton-border-radius: 3px !important;
+  --tab-border-radius: 3px !important;
 
   color-scheme: dark;
   accent-color: var(--boreal-cyan);
@@ -89,7 +89,7 @@ sidebar-main {
 }
 
 #urlbar-background {
-  border-radius: 999px !important;
+  border-radius: 4px !important;
   border: 1px solid var(--boreal-frost) !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
 }
@@ -145,7 +145,7 @@ sidebar-main {
 }
 
 #tabbrowser-tabs[orientation="vertical"] .tab-background {
-  border-radius: 8px !important;
+  border-radius: 3px !important;
   box-shadow: none !important;
   border: none !important;
   outline: none !important;
@@ -314,7 +314,7 @@ panel[type="arrow"]::part(content),
 menupopup::part(content) {
   background-color: rgba(13, 19, 38, 0.92) !important;
   border: 1px solid var(--boreal-frost-strong) !important;
-  border-radius: 14px !important;
+  border-radius: 4px !important;
   box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
 }
 panel[type="arrow"]::part(content) {
@@ -325,7 +325,7 @@ panel[type="arrow"]::part(content) {
 }
 menupopup > menuitem,
 menupopup > menu {
-  border-radius: 8px !important;
+  border-radius: 3px !important;
   margin-inline: 4px !important;
 }
 menupopup > menuitem[_moz-menuactive],
@@ -339,7 +339,7 @@ menupopup > menu[_moz-menuactive] {
   display: block;
   height: 46px;
   margin: 4px 8px 8px;
-  border-radius: 10px;
+  border-radius: 4px;
   background:
     url("chrome://branding/content/about-wordmark.svg") 58px center / auto 22px no-repeat,
     url("chrome://branding/content/about-logo.svg") 14px center / 30px 30px no-repeat,
@@ -354,7 +354,7 @@ tooltip {
   background-color: var(--boreal-night-2) !important;
   color: var(--boreal-ink) !important;
   border: 1px solid var(--boreal-frost-strong) !important;
-  border-radius: 8px !important;
+  border-radius: 3px !important;
   padding: 5px 9px !important;
 }
 
@@ -366,7 +366,7 @@ tooltip {
   background-color: rgba(13, 19, 38, 0.92) !important;
   color: var(--boreal-ink) !important;
   border: 1px solid var(--boreal-frost-strong) !important;
-  border-radius: 999px !important;
+  border-radius: 4px !important;
   padding: 4px 12px !important;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4) !important;
 }
@@ -386,4 +386,24 @@ findbar {
 /* ---------- Boreal AI sidebar ---------- */
 #sidebar-box[sidebarcommand="viewGenaiChatSidebar"] #sidebar {
   background-color: var(--boreal-night-1) !important;
+}
+
+/* ---------- Squarer shapes: small, consistent corners everywhere ---------- */
+.subviewbutton,
+.panel-subview-body > .subviewbutton,
+toolbarbutton.subviewbutton {
+  border-radius: 3px !important;
+}
+.subviewbutton:not(:hover, :focus-visible, [open], [checked]) {
+  background-color: transparent !important;
+}
+#vertical-tabs-newtab-button,
+.tab-background,
+.tab-close-button,
+.urlbarView-row,
+.urlbarView-row-inner,
+#urlbar .urlbar-icon,
+#urlbar-searchmode-switcher,
+.searchmode-switcher-chicklet {
+  border-radius: 3px !important;
 }

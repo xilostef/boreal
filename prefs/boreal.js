@@ -2,42 +2,69 @@
 // Included at the end of browser/app/profile/firefox.js, so these override Firefox's defaults.
 // Users can still change any of them in about:config.
 
-// ---------- Telemetry and data collection: off ----------
-pref("toolkit.telemetry.enabled", false);
-pref("toolkit.telemetry.unified", false);
-pref("toolkit.telemetry.archive.enabled", false);
-pref("toolkit.telemetry.server", "");
-pref("toolkit.telemetry.newProfilePing.enabled", false);
-pref("toolkit.telemetry.shutdownPingSender.enabled", false);
-pref("toolkit.telemetry.updatePing.enabled", false);
-pref("toolkit.telemetry.bhrPing.enabled", false);
-pref("toolkit.telemetry.firstShutdownPing.enabled", false);
-pref("toolkit.telemetry.coverage.opt-out", true);
-pref("toolkit.coverage.opt-out", true);
-pref("toolkit.coverage.endpoint.base", "");
-pref("datareporting.healthreport.uploadEnabled", false);
-pref("datareporting.policy.dataSubmissionEnabled", false);
-pref("datareporting.usage.uploadEnabled", false);
-pref("browser.ping-centre.telemetry", false);
-pref("browser.newtabpage.activity-stream.feeds.telemetry", false);
-pref("browser.newtabpage.activity-stream.telemetry", false);
-pref("dom.private-attribution.submission.enabled", false);
-pref("browser.urlbar.quicksuggest.dataCollection.enabled", false);
-pref("network.trr.confirmation_telemetry_enabled", false);
-pref("breakpad.reportURL", "");
-pref("browser.tabs.crashReporting.sendReport", false);
-pref("browser.crashReports.unsubmittedCheck.autoSubmit2", false);
+// ---------- Telemetry and data collection: off and locked ----------
+// Telemetry upload is also compiled out (no MOZ_TELEMETRY_REPORTING, no health report,
+// no crash reporter, no Normandy). "locked" means no setting, add-on or remote
+// experiment can switch any of these back on.
+pref("toolkit.telemetry.enabled", false, locked);
+pref("toolkit.telemetry.unified", false, locked);
+pref("toolkit.telemetry.archive.enabled", false, locked);
+pref("toolkit.telemetry.server", "", locked);
+pref("toolkit.telemetry.newProfilePing.enabled", false, locked);
+pref("toolkit.telemetry.shutdownPingSender.enabled", false, locked);
+pref("toolkit.telemetry.updatePing.enabled", false, locked);
+pref("toolkit.telemetry.bhrPing.enabled", false, locked);
+pref("toolkit.telemetry.firstShutdownPing.enabled", false, locked);
+pref("toolkit.telemetry.coverage.opt-out", true, locked);
+pref("toolkit.coverage.opt-out", true, locked);
+pref("toolkit.coverage.endpoint.base", "", locked);
+pref("datareporting.healthreport.uploadEnabled", false, locked);
+pref("datareporting.policy.dataSubmissionEnabled", false, locked);
+pref("datareporting.usage.uploadEnabled", false, locked);
+pref("browser.ping-centre.telemetry", false, locked);
+pref("browser.newtabpage.activity-stream.feeds.telemetry", false, locked);
+pref("browser.newtabpage.activity-stream.telemetry", false, locked);
+pref("dom.private-attribution.submission.enabled", false, locked);
+pref("browser.urlbar.quicksuggest.dataCollection.enabled", false, locked);
+pref("network.trr.confirmation_telemetry_enabled", false, locked);
+pref("breakpad.reportURL", "", locked);
+pref("browser.tabs.crashReporting.sendReport", false, locked);
+pref("browser.crashReports.unsubmittedCheck.autoSubmit2", false, locked);
 
 // Studies, experiments and remote recommendations
-pref("app.shield.optoutstudies.enabled", false);
-pref("app.normandy.enabled", false);
-pref("app.normandy.api_url", "");
-pref("messaging-system.rsexperimentloader.enabled", false);
-pref("nimbus.rollouts.enabled", false);
-pref("browser.discovery.enabled", false);
-pref("extensions.getAddons.showPane", false);
-pref("extensions.htmlaboutaddons.recommendations.enabled", false);
-pref("browser.preferences.moreFromMozilla", false);
+pref("app.shield.optoutstudies.enabled", false, locked);
+pref("app.normandy.enabled", false, locked);
+pref("app.normandy.api_url", "", locked);
+pref("messaging-system.rsexperimentloader.enabled", false, locked);
+pref("nimbus.rollouts.enabled", false, locked);
+pref("browser.discovery.enabled", false, locked);
+pref("extensions.getAddons.showPane", false, locked);
+pref("extensions.htmlaboutaddons.recommendations.enabled", false, locked);
+pref("browser.preferences.moreFromMozilla", false, locked);
+
+// More data-sending endpoints, blanked and locked
+pref("toolkit.telemetry.reportingpolicy.firstRun", false, locked);
+pref("toolkit.telemetry.dap_enabled", false, locked);
+pref("toolkit.telemetry.dap.leader.url", "", locked);
+pref("toolkit.telemetry.dap.helper.url", "", locked);
+pref("toolkit.telemetry.pioneer-new-studies-available", false, locked);
+pref("browser.urlbar.merino.endpointURL", "", locked);
+pref("browser.search.serpEventTelemetryCategorization.enabled", false, locked);
+pref("browser.newtabpage.activity-stream.discoverystream.endpoints", "", locked);
+pref("browser.newtabpage.activity-stream.unifiedAds.endpoint", "", locked);
+pref("browser.newtabpage.activity-stream.telemetry.privatePing.enabled", false, locked);
+pref("privacy.trackingprotection.emailtracking.data_collection.enabled", false, locked);
+pref("dom.security.unexpected_system_load_telemetry_enabled", false, locked);
+pref("security.ssl.errorReporting.enabled", false, locked);
+pref("security.certerrors.mitm.priming.enabled", false, locked);
+pref("ui.new-webcompat-reporter.enabled", false, locked);
+pref("extensions.webcompat-reporter.enabled", false, locked);
+pref("app.normandy.first_run", false, locked);
+pref("nimbus.enabled", false, locked);
+pref("messaging-system.askForFeedback", false, locked);
+pref("browser.aboutwelcome.didSeeFinalScreen", true);
+// Daily add-on metadata check would send the list of installed add-ons to Mozilla.
+pref("extensions.getAddons.cache.enabled", false, locked);
 
 // ---------- No promotions, sponsored content or nags ----------
 pref("browser.newtabpage.activity-stream.showSponsored", false);
@@ -134,9 +161,19 @@ pref("layout.css.prefers-color-scheme.content-override", 2);
 pref("browser.startup.page", 3);
 pref("browser.newtabpage.activity-stream.newtabWallpapers.enabled", false);
 
-// ---------- Tracking protection ----------
-// Standard mode: blocks known trackers and keeps every site working.
-// (Strict breaks some logins and embedded media; users can switch in Settings.)
+// ---------- Tracking protection: Strict ----------
+// Patch 0007 selects Firefox's Strict mode on a profile's first run (Settings shows "Strict";
+// Standard and Custom stay selectable). If a site misbehaves, turn protection off for that
+// site from the shield in the address bar.
+// Beyond Strict
+pref("dom.security.https_first", true);
+pref("privacy.partition.network_state.ocsp_cache", true);
+pref("browser.send_pings", false);
+pref("network.IDN_show_punycode", true);
+
+// ---------- Extensions ----------
+// The extensions panel's button opens the add-on store; Settings manages installed ones.
+pref("boreal.extensions.storeURL", "https://addons.mozilla.org/firefox/extensions/");
 
 // ---------- Password breach checks (Mozilla Monitor) off ----------
 pref("signon.management.page.breach-alerts.enabled", false);

@@ -39,3 +39,27 @@
     --button-text-color-primary: #06131a;
   }
 }
+
+/* Squarer corners than Firefox's Nova design (which rounds up to 24 px and uses pills).
+ * Set on every element, because components redeclare these tokens on their own :host;
+ * a document-level declaration on the host element wins over that. Truly round parts
+ * (toggles, radio buttons, colour swatches, avatars) keep --border-radius-circle. */
+:root, :host, * {
+  --border-radius-xsmall: 2px !important;
+  --border-radius-small: 3px !important;
+  --border-radius-medium: 4px !important;
+  --border-radius-large: 4px !important;
+  --border-radius-xlarge: 6px !important;
+  --button-border-radius: 4px !important;
+  --input-border-radius: 4px !important;
+  --input-search-border-radius: 4px !important;
+  --content-search-handoff-ui-border-radius: 4px !important;
+  --page-nav-button-border-radius: 4px !important;
+  --page-nav-button-border-radius-focused: 4px !important;
+  --visual-picker-item-border-radius: 4px !important;
+  --badge-border-radius: 3px !important;
+  --panel-menuitem-border-radius: 3px !important;
+  --arrowpanel-menuitem-border-radius: 3px !important;
+  --card-border-radius: 4px !important;
+  --popup-border-radius: 6px !important;
+}

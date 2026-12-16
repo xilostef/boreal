@@ -1,0 +1,18 @@
+diff --git a/browser/base/content/browser-addons.js b/browser/base/content/browser-addons.js
+index d380089ca5..3ff155bd8f 100644
+--- a/browser/base/content/browser-addons.js
++++ b/browser/base/content/browser-addons.js
+@@ -2722,7 +2722,12 @@ var gUnifiedExtensions = {
+       this._panel
+         .querySelector("#unified-extensions-manage-extensions")
+         .addEventListener("command", () => {
+-          BrowserAddonUI.openAddonsMgr("addons://list/extension");
++          // Boreal: this button opens the add-on store; installed extensions
++          // are managed in Settings > Extensions and themes.
++          openTrustedLinkIn(
++            Services.urlFormatter.formatURLPref("boreal.extensions.storeURL"),
++            "tab"
++          );
+         });
+ 
+       // Lazy-load the l10n strings. Those strings are used for the CUI and
