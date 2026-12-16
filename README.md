@@ -2,6 +2,18 @@
 
 A lean, private browser built on Firefox (Gecko).
 
+**[Download for Windows](https://github.com/xilostef/boreal/releases/latest)**: installer or portable zip.
+Not code-signed yet, so Windows SmartScreen will warn on first run ("More info" -> "Run anyway").
+
+## Features
+
+- **Boreal AI** in the sidebar: free cloud AI chat with [Duck.ai](https://duck.ai) by default (no account, anonymised).
+  Claude, ChatGPT, Gemini and Le Chat are one click away. Nothing runs on your computer: on-device AI features are off.
+- **No telemetry, no promotions**: telemetry, studies, sponsored content, Pocket, VPN/Relay promos and installer pings removed.
+- **Lighter**: fewer content processes, earlier tab unloading, no updater or background services.
+- **Own identity**: polar-night interface with aurora accents, vertical tab rail, custom icons, trimmed settings, no fox mascots.
+- **Full web compatibility**: the Gecko engine is unchanged.
+
 ## Goals
 
 - High browsing performance: optimised release build with link-time optimisation.
