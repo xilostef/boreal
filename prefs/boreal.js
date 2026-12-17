@@ -135,8 +135,16 @@ pref("dom.min_background_timeout_value", 1000);
 pref("dom.timeout.throttling_delay", 10000);
 // Write the session file less often (default every 15 s).
 pref("browser.sessionstore.interval", 60000);
-// Smaller in-memory history cache of back/forward pages.
-pref("browser.sessionhistory.max_total_viewers", 2);
+// No in-memory copies of pages for back/forward (they reload from cache instead).
+pref("browser.sessionhistory.max_total_viewers", 0);
+// Memory Saver (patch 0009): unload tabs not viewed for this many minutes (0 = off).
+// Never unloads the current tab, tabs playing media, in a call, picture-in-picture or private tabs.
+pref("boreal.tabs.unloadAfterMinutes", 10);
+// One process per site at most (Firefox allows up to 4 for busy sites); sites stay isolated.
+pref("dom.ipc.processCount.webIsolated", 1);
+// Caps on in-memory caches (Firefox sizes these from installed RAM, up to 2 GB for images).
+pref("image.mem.surfacecache.max_size_kb", 262144);
+pref("browser.cache.memory.capacity", 32768);
 // No preloading the new tab page in the background.
 pref("browser.newtab.preload", false);
 // No hidden AI and translation model downloads.

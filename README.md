@@ -13,7 +13,9 @@ Not code-signed yet, so Windows SmartScreen will warn on first run ("More info" 
   every remaining data-collection setting is locked off. No sponsored content, Pocket, VPN/Relay promos or installer pings.
 - **Strong tracker blocking**: Strict tracking protection with fingerprinting protection, HTTPS-first, and
   [uBlock Origin](https://github.com/gorhill/uBlock) (GPLv3, unmodified, signed by Mozilla) preinstalled.
-- **Lighter**: fewer content processes, earlier tab unloading, no updater or background services.
+- **Lighter**: Memory Saver unloads tabs you haven't viewed for 10 minutes (`boreal.tabs.unloadAfterMinutes`
+  in about:config; 0 turns it off; never the current tab, media, calls or private tabs), capped caches,
+  one process per site, no updater or background services. Compare with `scripts\measure-memory.ps1`.
 - **Own identity**: polar-night interface with aurora accents, vertical tab rail, custom icons, trimmed settings, no fox mascots.
 - **Full web compatibility**: the Gecko engine is unchanged.
 

@@ -127,6 +127,13 @@ sed -i -E \
   -e 's/^(unified-extensions-empty-content-explain-manage2 =).*/\1 Manage them in Settings, under Extensions and themes./' \
   -e 's/^(unified-extensions-empty-content-explain-enable2 =).*/\1 Enable them in Settings, under Extensions and themes./' \
   $L/unifiedExtensions.ftl
+# Add-ons page: the "Recommended" badge tooltip and intro hard-code "Firefox".
+sed -i -E \
+  -e 's/^(  \.title = )Firefox only recommends extensions that meet standards for security and performance$/\1Recommended extension: reviewed for security and performance/' \
+  -e 's/a selection Firefox <a/a selection the add-on store <a/' \
+  toolkit/locales/en-US/toolkit/about/aboutAddons.ftl
+# No "Mozilla Firefox" folder of Mozilla links in new profiles' bookmarks.
+sed -i '/^#ifndef NIGHTLY_BUILD$/,/^#endif$/d' browser/base/content/default-bookmarks.html
 
 echo "[boreal] installer wrapper (name, version, icon)"
 "$PY" "$ROOT/scripts/rebrand_sfx.py" \

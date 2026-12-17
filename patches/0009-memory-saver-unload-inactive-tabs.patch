@@ -1,0 +1,73 @@
+diff --git a/browser/components/tabbrowser/TabUnloader.sys.mjs b/browser/components/tabbrowser/TabUnloader.sys.mjs
+index ac31a26056..f3519a503b 100644
+--- a/browser/components/tabbrowser/TabUnloader.sys.mjs
++++ b/browser/components/tabbrowser/TabUnloader.sys.mjs
+@@ -29,6 +29,9 @@ const kMinInactiveDurationInMs = Services.prefs.getIntPref(
+   "browser.tabs.min_inactive_duration_before_unload"
+ );
+ 
++// Boreal Memory Saver: minutes without being viewed before a tab is unloaded (0 = off).
++const BOREAL_UNLOAD_PREF = "boreal.tabs.unloadAfterMinutes";
++
+ let criteriaTypes = [
+   ["isNonDiscardable", NEVER_DISCARD],
+   ["isLoading", 8],
+@@ -166,6 +169,58 @@ export var TabUnloader = {
+       Ci.nsIAvailableMemoryWatcherBase
+     );
+     watcher.registerTabUnloader(this);
++
++    // Boreal Memory Saver: also unload tabs that haven't been viewed for a while,
++    // not only when the system runs low on memory.
++    this._startMemorySaver();
++    Services.prefs.addObserver(BOREAL_UNLOAD_PREF, () => this._startMemorySaver());
++  },
++
++  _memorySaverTimer: null,
++
++  _startMemorySaver() {
++    this._memorySaverTimer?.cancel();
++    this._memorySaverTimer = null;
++    const minutes = Services.prefs.getIntPref(BOREAL_UNLOAD_PREF, 10);
++    if (minutes <= 0) {
++      return;
++    }
++    this._memorySaverTimer = Cc["@mozilla.org/timer;1"].createInstance(
++      Ci.nsITimer
++    );
++    this._memorySaverTimer.initWithCallback(
++      () => {
++        this._unloadInactiveTabs(minutes * 60 * 1000).catch(console.error);
++      },
++      60 * 1000,
++      Ci.nsITimer.TYPE_REPEATING_SLACK
++    );
++  },
++
++  /**
++   * Unloads every tab not viewed within |minInactiveDuration| ms. Uses the same
++   * rules as low-memory unloading: the selected tab, tabs playing media, in a
++   * call or picture-in-picture, and private tabs are never unloaded.
++   */
++  async _unloadInactiveTabs(minInactiveDuration) {
++    if (this._isUnloading) {
++      return;
++    }
++    this._isUnloading = true;
++    try {
++      const sortedTabs = await this.getSortedTabs(minInactiveDuration);
++      for (let tabInfo of sortedTabs) {
++        if (!this.isDiscardable(tabInfo)) {
++          break;
++        }
++        await tabInfo.gBrowser.prepareDiscardBrowser(tabInfo.tab);
++        if (tabInfo.gBrowser.discardBrowser(tabInfo.tab)) {
++          tabInfo.tab.updateLastUnloadedByTabUnloader();
++        }
++      }
++    } finally {
++      this._isUnloading = false;
++    }
+   },
+ 
+   isDiscardable(tab) {
